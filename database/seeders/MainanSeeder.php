@@ -13,7 +13,7 @@ class MainanSeeder extends Seeder
         $data = [
             ['mclaren-p1', 'LEGO Technic McLaren P1™', '18+', 'Plastik ABS', 4999000],
             ['r2-d2', 'LEGO Star Wars R2-D2™', '10+', 'Plastik ABS', 1899000],
-            ['Hogwarts™ Castle: East Wing', 'LEGO Hogwarts™ Castle: East Wing', '14+', 'Plastik ABS', 2999000],
+            ['hogwarts-castle-east-wing', 'LEGO Hogwarts™ Castle: East Wing', '14+', 'Plastik ABS', 2999000],
             ['flower-bouquet', 'LEGO Icons Flower Bouquet', '18+', 'Plastik ABS', 1299000],
             ['porsche-911-gt3-rs', 'LEGO Technic Porsche 911 GT3 RS', '10+', 'Plastik ABS', 3799000],
             ['millennium-falcon', 'LEGO Star Wars Millennium Falcon', '6+', 'Plastik ABS', 1299000],
@@ -50,6 +50,12 @@ class MainanSeeder extends Seeder
      */
     private function salinFoto(string $slug): string
     {
+        $gambarBundel = "images/products/{$slug}.png";
+
+        if (is_file(public_path($gambarBundel))) {
+            return $gambarBundel;
+        }
+
         foreach (['jpg', 'jpeg', 'png', 'webp'] as $ext) {
             $sumber = database_path("seeders/images/{$slug}.{$ext}");
 

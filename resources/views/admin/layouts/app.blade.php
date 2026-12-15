@@ -4,9 +4,19 @@
     @include('partials.head')
     <title>@yield('title', 'Admin') — BRICKHUB</title>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.14.5/dist/sweetalert2.all.min.js"></script>
+    <style>
+        body.admin-dashboard {
+            background-color: #0F0F0F;
+            background-image: url("{{ asset('images/dashboard-background.svg') }}");
+            background-position: center top;
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-attachment: fixed;
+        }
+    </style>
     @stack('styles')
 </head>
-<body class="flex min-h-screen flex-col bg-matte font-sans text-white antialiased">
+<body class="admin-dashboard flex min-h-screen flex-col bg-matte font-sans text-white antialiased">
 <header class="border-b border-line bg-panel">
     <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3">
         <a href="{{ route('admin.mainan.index') }}">@include('partials.logo')</a>
@@ -61,5 +71,6 @@
     });
 </script>
 @stack('scripts')
+@include('partials.loading')
 </body>
 </html>

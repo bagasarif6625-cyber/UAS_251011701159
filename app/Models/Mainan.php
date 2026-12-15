@@ -24,14 +24,23 @@ class Mainan extends Model
 
     public function punyaFoto(): bool
     {
-        return filled($this->gambar) && Storage::disk('public')->exists($this->gambar);
+        if (blank($this->gambar)) {
+            return false;
+        }
+
+        return Storage::disk('public')->exists($this->gambar)
+            || (str_starts_with($this->gambar, 'images/products/') && is_file(public_path($this->gambar)));
     }
 
     public function getGambarUrlAttribute(): string
     {
-        return $this->punyaFoto()
-            ? asset('storage/'.$this->gambar)
-            : asset('images/placeholder.svg');
+        if (! $this->punyaFoto()) {
+            return asset('images/placeholder.svg');
+        }
+
+        return str_starts_with($this->gambar, 'images/products/')
+            ? asset($this->gambar)
+            : asset('storage/'.$this->gambar);
     }
 
     public function getHargaRupiahAttribute(): string

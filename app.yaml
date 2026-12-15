@@ -1,0 +1,49 @@
+kind: wasmer.io/App.v0
+name: brickhub
+app_id: da_K0DIkt5UZkjd
+owner: bagasarif6625-cyber
+package: .
+env:
+  APP_NAME: BRICKHUB
+  APP_ENV: production
+  APP_DEBUG: 'false'
+  APP_URL: https://brickhub.wasmer.app
+  LOG_CHANNEL: stderr
+  DB_CONNECTION: mysql
+  SESSION_DRIVER: database
+  FILESYSTEM_DISK: public
+capabilities:
+  database:
+    engine: mysql
+volumes:
+- name: mainan-images
+  mount: /app/storage/app/public
+debug: false
+scaling:
+  mode: single_concurrency
+jobs:
+- name: after_deploy
+  trigger: post-deployment
+  action:
+    execute:
+      command: after_deploy
+annotations:
+  anybuild.run/config:
+    composer_build_script: post-update-cmd
+    composer_enable: true
+    name: out
+    node_build_command: npm run build
+    node_install_inputs:
+    - package.json
+    node_package_manager: npm
+    npm_version: '11'
+    php_framework: laravel
+    php_public_dir: public
+    phpix: true
+    commands:
+      start: php -S 0.0.0.0:$PORT -t /app/public
+  anybuild.run/provider: laravel
+  anybuild.run/version: 0.34.0
+  wasmer.io/version: 7.6.0
+enable_email: true
+enableDatabase: true

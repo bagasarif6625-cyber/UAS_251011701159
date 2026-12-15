@@ -12,7 +12,10 @@ class UserSeeder extends Seeder
         // Password otomatis di-hash oleh cast "hashed" pada model User.
         User::updateOrCreate(
             ['username' => 'admin'],
-            ['name' => 'Administrator BRICKHUB', 'password' => 'admin123'],
+            [
+                'name' => 'Administrator BRICKHUB',
+                'password' => env('BRICKHUB_ADMIN_PASSWORD', 'admin123'),
+            ],
         );
     }
 }

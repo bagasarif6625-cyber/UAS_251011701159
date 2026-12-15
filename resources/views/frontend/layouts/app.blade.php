@@ -79,5 +79,6 @@
             }
         });
     </script>
+    @include('partials.loading')
 </body>
 </html>
