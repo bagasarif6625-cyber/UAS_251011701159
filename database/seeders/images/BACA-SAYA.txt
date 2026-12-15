@@ -1,0 +1,6 @@
+Opsional. Taruh foto produk di folder ini sebelum menjalankan "php artisan db:seed"
+dengan nama berikut (ekstensi jpg, jpeg, png, atau webp):
+
+mclaren-p1, r2-d2, medieval-castle, flower-bouquet, porsche-911-gt3-rs, millennium-falcon
+
+Foto juga bisa diunggah kapan saja lewat menu Edit di panel admin.
